@@ -5,6 +5,9 @@ import { DeepDiveHeader } from "@/components/deep-dive/deep-dive-header";
 import { HydrationMark } from "@/components/hydration-mark";
 import { PROJECTS } from "@/content/projects";
 
+/** Static 1200×630 previews in public/og, so link scrapers like LinkedIn get an image instantly. */
+const OG_IMAGES = new Set(["overex", "authkit", "chatex", "renderex", "dsa"]);
+
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.id }));
 }
@@ -17,7 +20,11 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     title: `${p.name} — ${p.kind}`,
     description: p.tagline,
     alternates: { canonical: `/work/${p.id}` },
-    openGraph: { title: `${p.name} — deep dive`, description: p.tagline },
+    openGraph: {
+      title: `${p.name} — deep dive`,
+      description: p.tagline,
+      images: OG_IMAGES.has(p.id) ? [{ url: `/og/${p.id}.jpg`, width: 1200, height: 630 }] : undefined,
+    },
   };
 }
 
