@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     name: "Chatex",
     kind: "Social website",
     repo: "chatex",
-    live: "",
+    live: "https://chatex-five.vercel.app",
     shots: true,
     tagline: "Shouts, reshouts and real-time chat on a fully stateless security chain.",
     overview:
@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
     name: "Renderex",
     kind: "AI note-taking",
     repo: "renderex",
-    live: "",
+    live: "https://renderex.vercel.app",
     shots: true,
     tagline: "Modern note-taking where markdown meets AI.",
     overview:
@@ -194,13 +194,13 @@ export const PROJECTS: Project[] = [
     name: "DSA Solutions",
     kind: "LeetCode & algorithms",
     repo: "dsa-exercises-website",
-    live: "",
+    live: "https://dsa-exercises-website.vercel.app",
     shots: true,
     tagline: "Solved LeetCode issues, documented with time and space complexity.",
     overview:
       "A dedicated website documenting solved LeetCode issues and Data Structures & Algorithms exercises. Every solution is written in Java with an in-depth explanation and a precise time and memory complexity analysis.",
     highlights: [
-      "Solutions, notes and code pulled straight from the exercises repo via the GitHub API",
+      "36 problems pulled straight from the exercises repo with a single GitHub API call",
       "Every solution in Java with an explanation of the underlying logic",
       "Time and memory complexity analysis per issue",
       "Filtering system to search and sort issues by difficulty",
@@ -211,7 +211,7 @@ export const PROJECTS: Project[] = [
       {
         name: "github.ts",
         path: "lib/github.ts",
-        note: "Solutions are not copied into the site — they are read from the exercises repo and revalidated every minute.",
+        note: "Solutions are not copied into the site. One GitHub API call lists the exercises repo, the files come from raw.githubusercontent.com, and pages revalidate hourly.",
         source: "dsa/github.ts",
         lang: "ts",
       },

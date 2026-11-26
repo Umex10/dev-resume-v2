@@ -2,20 +2,33 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-// Wir nutzen den Key aus der .env für Sicherheit
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+// The key stays on the server. GEMINI_MODEL lets the model be swapped without a code change;
+// "gemini-flash-latest" always points at Google's current Flash model.
+const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 
-export async function aiDo(userInput: string) {
+let client: GoogleGenAI | null = null;
+const getClient = () => {
+  if (!process.env.GEMINI_API_KEY) return null;
+  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  return client;
+};
+
+/** Returns the model's text, or null so the editor can show its error state. */
+export async function aiDo(userInput: string): Promise<string | null> {
+  const ai = getClient();
+  if (!ai) {
+    console.error("GEMINI_API_KEY is not set");
+    return null;
+  }
+
   try {
     const res = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: MODEL,
       contents: userInput,
     });
-
-    // Wir geben das Ergebnis an den Editor zurück
-    return res.text;
+    return res.text ?? null;
   } catch (error) {
-    console.error("Fehler in main():", error);
-    return "KI-Fehler. Überprüfe dein Guthaben oder den Key.";
+    console.error("Gemini request failed:", error);
+    return null;
   }
 }
